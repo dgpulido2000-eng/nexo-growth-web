@@ -595,15 +595,17 @@
             <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5BFF6A" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small data-i18n="location">Location</small><span>Alpharetta, GA</span></div></li>
           </ul>
         </div>
-        <!-- Formulario conectado a FormSubmit (formsubmit.co): cada envío llega por email a info.nexogrowth@gmail.com -->
-        <form id="contactForm" action="https://formsubmit.co/info.nexogrowth@gmail.com" method="post">
-          <input type="hidden" name="_subject" value="Nuevo mensaje desde la web de Nexo Growth">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="field"><input id="f-name" name="Nombre" placeholder=" " autocomplete="name" required><label data-i18n="fName" for="f-name">Name</label></div>
-          <div class="field"><input id="f-biz" name="Negocio" placeholder=" " autocomplete="organization"><label data-i18n="fBiz" for="f-biz">Your business</label></div>
+        <!-- Formulario conectado a Web3Forms (web3forms.com): cada envío llega por email a info.nexogrowth@gmail.com.
+             La access_key es pública por diseño; se gestiona desde el panel de Web3Forms. -->
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="f0b94ae5-9d68-4b79-80a7-1889aab2a00c">
+          <input type="hidden" name="subject" value="Nuevo mensaje desde la web de Nexo Growth">
+          <input type="hidden" name="from_name" value="Web Nexo Growth">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="field"><input id="f-name" name="name" placeholder=" " autocomplete="name" required><label data-i18n="fName" for="f-name">Name</label></div>
+          <div class="field"><input id="f-biz" name="business" placeholder=" " autocomplete="organization"><label data-i18n="fBiz" for="f-biz">Your business</label></div>
           <div class="field"><input id="f-mail" type="email" name="email" placeholder=" " autocomplete="email" required><label for="f-mail">Email</label></div>
-          <div class="field"><textarea id="f-msg" name="Mensaje" placeholder=" " required></textarea><label data-i18n="fMsg" for="f-msg">What do you need?</label></div>
+          <div class="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label data-i18n="fMsg" for="f-msg">What do you need?</label></div>
           <button data-i18n="fSend" class="btn" type="submit">Send message</button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
@@ -922,16 +924,16 @@
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
-  /* ---------- formulario de contacto: envío por FormSubmit sin salir de la página ---------- */
+  /* ---------- formulario de contacto: envío por Web3Forms sin salir de la página ---------- */
   const form = $('contactForm'), status = $('formStatus'), sendBtn = form.querySelector('button[type="submit"]');
   const showStatus = (cls, html) => { status.className = 'form-status ' + cls; status.innerHTML = html; };
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (form.elements._honey.value) { form.reset(); showStatus('ok', STR[lang].formOk); return; } // bot
+    if (form.elements.botcheck.checked) { form.reset(); showStatus('ok', STR[lang].formOk); return; } // bot
     const label = sendBtn.innerHTML;
     sendBtn.disabled = true; sendBtn.textContent = STR[lang].formSending; showStatus('', '');
     try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      const res = await fetch(form.action, {
         method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
       });
       const data = await res.json().catch(() => ({}));
