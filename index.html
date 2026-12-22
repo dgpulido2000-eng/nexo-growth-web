@@ -230,8 +230,10 @@
   .project .art { display: grid; place-items: center; height: 190px; background: radial-gradient(circle at 50% 45%, rgba(91, 255, 106, .18), transparent 62%), var(--bg-3); transition: transform .9s var(--ease); }
   .project:hover .art { transform: scale(1.06); }
   .project .art img { display: block; width: 250px; max-width: 70%; height: auto; }
-  /* logo que trae su propio fondo (p. ej. Isalux Nails): ocupa toda la altura y se funde por los lados */
-  .project .art.brand-bg img { width: auto; max-width: 100%; height: 190px; object-fit: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  /* logos que llenan la tarjeta con su propio color de fondo */
+  .project .art.brand-bg img { width: auto; max-width: 84%; height: auto; max-height: 150px; object-fit: contain; }
+  /* Isalux: la imagen trae margen rosa, así que ocupa toda la altura y se funde por los lados */
+  .project .art.brand-bg.fade img { max-width: 100%; height: 190px; max-height: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
   .project .meta { position: relative; padding: 20px 24px; background: var(--bg); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: end; gap: 16px; }
   .project h3 { font-family: var(--display); font-size: 24px; font-weight: 700; }
   .project small { font-family: var(--mono); color: var(--muted); font-size: 12px; letter-spacing: .08em; }
@@ -889,11 +891,11 @@
 
   /* ---------- proyectos ---------- */
   const PROJECTS = [
-    { title: 'Oh My Wash', type: 'Mobile detailing · Website', key: 'projType', img: 'assets/oh-my-wash-logo.png', url: 'https://ohmywashdetailing.com' },
-    { title: 'Isalux Nails', type: 'Nail artistry · Website', key: 'projType2', img: 'assets/isalux-nails-logo.jpg', url: 'https://dgpulido2000-eng.github.io/isalux-nails/', bg: '#eda0b0' }
+    { title: 'Oh My Wash', type: 'Mobile detailing · Website', key: 'projType', img: 'assets/oh-my-wash-logo.png', url: 'https://ohmywashdetailing.com', bg: '#ffffff' },
+    { title: 'Isalux Nails', type: 'Nail artistry · Website', key: 'projType2', img: 'assets/isalux-nails-logo.jpg', url: 'https://dgpulido2000-eng.github.io/isalux-nails/', bg: '#eda0b0', fade: true }
   ];
   $('projects').innerHTML = PROJECTS.map((p, i) => `<a class="project" href="${p.url}" target="_blank" rel="noopener" data-reveal="scale" style="--d:${i * .12}s">
-      <div class="art${p.bg ? ' brand-bg' : ''}"${p.bg ? ` style="background:${p.bg}"` : ''}><img src="${p.img}" alt="${p.title} logo" loading="lazy"></div>
+      <div class="art${p.bg ? ' brand-bg' : ''}${p.fade ? ' fade' : ''}"${p.bg ? ` style="background:${p.bg}"` : ''}><img src="${p.img}" alt="${p.title} logo" loading="lazy"></div>
       <div class="meta"><div><small data-i18n="${p.key}">${p.type}</small><h3>${p.title}</h3></div>
       <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>`).join('');
