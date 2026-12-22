@@ -225,11 +225,13 @@
   .process-close .sub { color: var(--muted); font-size: 17px; max-width: 640px; margin-bottom: 38px; }
 
   /* Proyectos */
-  .projects { display: grid; grid-template-columns: minmax(0, 520px); gap: 22px; }
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .project { display: block; position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); cursor: pointer; }
   .project .art { display: grid; place-items: center; height: 190px; background: radial-gradient(circle at 50% 45%, rgba(91, 255, 106, .18), transparent 62%), var(--bg-3); transition: transform .9s var(--ease); }
   .project:hover .art { transform: scale(1.06); }
   .project .art img { display: block; width: 250px; max-width: 70%; height: auto; }
+  /* logo que trae su propio fondo (p. ej. Isalux Nails): ocupa toda la altura y se funde por los lados */
+  .project .art.brand-bg img { width: auto; max-width: 100%; height: 190px; object-fit: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
   .project .meta { position: relative; padding: 20px 24px; background: var(--bg); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: end; gap: 16px; }
   .project h3 { font-family: var(--display); font-size: 24px; font-weight: 700; }
   .project small { font-family: var(--mono); color: var(--muted); font-size: 12px; letter-spacing: .08em; }
@@ -696,7 +698,8 @@
     "fMsg": "¿Qué necesitas?",
     "fSend": "Enviar mensaje",
     "rights": "Todos los derechos reservados.",
-    "projType": "Detailing móvil · Sitio web"
+    "projType": "Detailing móvil · Sitio web",
+    "projType2": "Arte en uñas · Sitio web"
   };
   let lang = 'en';
   try { if (localStorage.getItem('nexo-lang') === 'es') lang = 'es'; } catch (e) {}
@@ -885,10 +888,13 @@
   addEventListener('scroll', missionScroll, { passive: true }); missionScroll();
 
   /* ---------- proyectos ---------- */
-  const PROJECTS = [{ title: 'Oh My Wash', type: 'Mobile detailing · Website', img: 'assets/oh-my-wash-logo.png', url: 'https://ohmywashdetailing.com' }];
+  const PROJECTS = [
+    { title: 'Oh My Wash', type: 'Mobile detailing · Website', key: 'projType', img: 'assets/oh-my-wash-logo.png', url: 'https://ohmywashdetailing.com' },
+    { title: 'Isalux Nails', type: 'Nail artistry · Website', key: 'projType2', img: 'assets/isalux-nails-logo.jpg', url: 'https://dgpulido2000-eng.github.io/isalux-nails/', bg: '#eda0b0' }
+  ];
   $('projects').innerHTML = PROJECTS.map((p, i) => `<a class="project" href="${p.url}" target="_blank" rel="noopener" data-reveal="scale" style="--d:${i * .12}s">
-      <div class="art"><img src="${p.img}" alt="${p.title} logo" loading="lazy"></div>
-      <div class="meta"><div><small data-i18n="projType">${p.type}</small><h3>${p.title}</h3></div>
+      <div class="art${p.bg ? ' brand-bg' : ''}"${p.bg ? ` style="background:${p.bg}"` : ''}><img src="${p.img}" alt="${p.title} logo" loading="lazy"></div>
+      <div class="meta"><div><small data-i18n="${p.key}">${p.type}</small><h3>${p.title}</h3></div>
       <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
     </a>`).join('');
 
